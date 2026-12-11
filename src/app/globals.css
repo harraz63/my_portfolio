@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #faf9f6;
+  --color-panel: #fff;
+  --color-ink: #191a1b;
+  --color-muted: #535557;
+  --color-line: #dcdcd7;
+  --color-accent: #fa571c;
+  --font-sans: "Geist Variable", Arial, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  scroll-padding-top: 5.25rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.wrap {
+  width: min(86%, 74rem);
+  margin-inline: auto;
+}
+
+.contact-field {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #888985;
+  border-radius: 0.5rem;
+  background: var(--color-paper);
+  padding: 0.75rem 1rem;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.contact-field:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.hero-role {
+  display: grid;
+  width: calc(17ch + 4px);
+}
+
+.hero-role span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.hero-role [aria-hidden] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-role span {
+    overflow: hidden;
+    border-right: 2px solid currentColor;
+    animation: type-role 1.25s steps(17) 3s backwards;
+  }
+
+  .hero-role [aria-hidden] {
+    animation: type-specialty 3s steps(17);
+  }
+}
+
+@keyframes type-specialty {
+  0%,
+  100% {
+    visibility: visible;
+    width: 0;
+  }
+  38%,
+  76% {
+    visibility: visible;
+    width: 100%;
+  }
+}
+
+@keyframes type-role {
+  from {
+    width: 0;
+    border-color: transparent;
+  }
+  to {
+    width: 100%;
+    border-color: currentColor;
+  }
+}
+
+/* The button follows the block's silhouette so the layers below stay clickable. */
+.stack-layer {
+  position: absolute;
+  width: calc(360 / 560 * 100%);
+  left: calc(100 / 560 * 100%);
+  clip-path: polygon(50% -1%, 100% 36%, 100% 62%, 50% 99%, 0 62%, 0 36%);
+}
+
+.stack-layer:hover text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.92rem 1.45rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 550;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+@media (width < 48rem) {
+  .wrap {
+    width: 88%;
+  }
+}
+
+@media (width < 64rem) {
+  .action {
+    font-size: 0.875rem;
+    gap: 0.45rem;
+    padding: 0.85rem clamp(0.65rem, 4vw, 1.2rem);
+  }
+}
+
+@media (width < 23rem) {
+  .action {
+    padding-inline: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  button {
+    transition:
+      color 180ms,
+      background-color 180ms,
+      border-color 180ms;
+  }
+}
