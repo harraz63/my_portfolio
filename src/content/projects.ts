@@ -4,6 +4,7 @@ type Project = {
   context: string;
   summary: string;
   stack: string[];
+  links?: { label: string; href: string }[];
   sections: { heading: string; text: string }[];
 };
 
@@ -62,6 +63,16 @@ export const projects: Project[] = [
   {
     slug: "call99",
     title: "Call99",
+    links: [
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=com.penta.call99",
+      },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/us/app/call99/id6808674979",
+      },
+    ],
     context: "Penta-K · Automotive services",
     summary:
       "I built payment workflows, background jobs, live tracking, and chat for an automotive services marketplace.",
@@ -82,9 +93,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "ganzo",
-    title: "Ganzo Platform",
-    context: "Online learning",
+    slug: "kfs-edu",
+    title: "Kafr El Sheikh Education Platform",
+    context: "Penta-K · Online learning",
+    links: [{ label: "Visit website", href: "https://kfs-edu.penta-k.com/" }],
     summary:
       "I built an education backend that processes lesson videos in the background and controls access to private course material.",
     stack: [
