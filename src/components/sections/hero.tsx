@@ -1,4 +1,4 @@
-import { ArrowDown, Download, Mail, MapPin } from "lucide-react";
+import { ArrowDown, Download, Mail, MapPin, Sparkles } from "lucide-react";
 import { ServerStack } from "@/components/ui/server-stack";
 import { getProfile } from "@/data/profile";
 import { getI18n } from "@/i18n/server";
@@ -35,6 +35,10 @@ export async function Hero() {
         <p className="hero-role mt-3 md:mt-5 font-mono text-[clamp(1.5rem,6vw,2.25rem)] leading-tight font-bold text-accent md:text-[min(3vw,2.25rem)]">
           <span aria-hidden="true">{profile.specialty}</span>
           <span>{profile.role}</span>
+        </p>
+        <p className="mt-2 flex items-center gap-2 font-mono text-[15px] font-medium text-muted md:text-lg rtl:font-sans">
+          <Sparkles size={18} className="shrink-0 text-accent" aria-hidden />
+          {profile.aiFocus}
         </p>
         <p className="mt-4 max-w-[495px] text-[17px] leading-relaxed text-pretty text-muted md:mt-5 lg:text-xl [&_strong]:font-semibold [&_strong]:text-ink">
           <Emphasis text={profile.intro} />

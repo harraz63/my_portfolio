@@ -16,6 +16,8 @@ const profileText = {
     availability: "Open to backend roles",
     role: "Software Engineer",
     specialty: "Backend Developer",
+    // Shown under the role in the hero and in the page title.
+    aiFocus: "AI-assisted development",
     // Text between ** markers is emphasized in the hero.
     intro:
       "I build backend systems that **verify payments**, **track orders in real time**, and **prevent double bookings**.",
@@ -31,6 +33,7 @@ const profileText = {
     availability: "متاح للعمل في تطوير الخوادم",
     role: "مهندس برمجيات",
     specialty: "مطوّر برمجيات خلفية",
+    aiFocus: "التطوير بمساعدة الذكاء الاصطناعي",
     intro:
       "أبني أنظمة **تتحقق من المدفوعات**، و**تتابع الطلبات لحظيًا**، و**تمنع الحجز المزدوج**.",
     about:
@@ -71,6 +74,7 @@ const toolItems = {
   messaging: ["Socket.IO", "BullMQ", "WebSockets", "Event Emitters"],
   payments: ["Paymob", "Kashir", "OAuth2", "JWT"],
   frontend: ["Next.js", "React", "Tailwind CSS", "next-intl"],
+  ai: ["Claude Code", "OpenCode", "ChatGPT", "DeepSeek"],
   delivery: [
     "Jest",
     "Prettier",
@@ -90,6 +94,7 @@ const toolAreas: Record<Locale, Record<keyof typeof toolItems, string>> = {
     messaging: "Messaging & real-time",
     payments: "Payments & authentication",
     frontend: "Frontend",
+    ai: "AI-assisted development",
     delivery: "Testing & delivery",
   },
   ar: {
@@ -99,6 +104,7 @@ const toolAreas: Record<Locale, Record<keyof typeof toolItems, string>> = {
     messaging: "الرسائل والاتصال اللحظي",
     payments: "المدفوعات والمصادقة",
     frontend: "الواجهات الأمامية",
+    ai: "التطوير بمساعدة الذكاء الاصطناعي",
     delivery: "الاختبار والنشر",
   },
 };
@@ -141,6 +147,11 @@ const skills: Record<Locale, { title: string; description: string }[]> = {
       description:
         "I document request formats, responses, and error cases with OpenAPI and Swagger so frontend developers can integrate with the API.",
     },
+    {
+      title: "AI-assisted development",
+      description:
+        "I use AI coding assistants such as Claude Code, OpenCode, ChatGPT, and DeepSeek to explore unfamiliar code, draft tests, and speed up refactoring. I review every change myself and keep the decisions on design, security, and data integrity.",
+    },
   ],
   ar: [
     {
@@ -172,6 +183,11 @@ const skills: Record<Locale, { title: string; description: string }[]> = {
       title: "توثيق واجهات البرمجة",
       description:
         "أوثّق صيغ الطلبات والاستجابات وحالات الخطأ باستخدام OpenAPI وSwagger ليتمكن مطورو الواجهات من الربط مع الخدمة بسهولة.",
+    },
+    {
+      title: "التطوير بمساعدة الذكاء الاصطناعي",
+      description:
+        "أستخدم مساعدات البرمجة بالذكاء الاصطناعي مثل Claude Code وOpenCode وChatGPT وDeepSeek لفهم الأكواد غير المألوفة، وكتابة مسودات الاختبارات، وتسريع إعادة الهيكلة. وأراجع كل تعديل بنفسي، وتبقى قرارات التصميم والأمان وسلامة البيانات مسؤوليتي.",
     },
   ],
 };

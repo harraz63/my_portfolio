@@ -23,10 +23,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getI18n();
-  const { name, role, intro } = getProfile(locale);
+  const { name, role, aiFocus, intro } = getProfile(locale);
   return {
     metadataBase: new URL(siteUrl),
-    title: { default: `${name} | ${role}`, template: `%s | ${name}` },
+    title: {
+      default: `${name} | ${role} · ${aiFocus}`,
+      template: `%s | ${name}`,
+    },
     description: intro.replaceAll("**", ""),
     alternates: alternates(locale, "/"),
     openGraph: {
@@ -66,6 +69,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       "PostgreSQL",
       "Redis",
       "Backend development",
+      "AI-assisted software development",
     ],
     knowsLanguage: ["ar", "en"],
     sameAs: [`https://github.com/${profile.github}`, profile.linkedin],
