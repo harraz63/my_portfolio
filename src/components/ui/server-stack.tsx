@@ -153,6 +153,7 @@ export function ServerStack() {
     <div
       role="group"
       aria-label="Backend layers"
+      dir="ltr"
       className="relative isolate mx-auto w-full max-w-[30rem] md:max-w-none"
     >
       <Connections />

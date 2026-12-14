@@ -1,13 +1,14 @@
 import { Database, Monitor, Server } from "lucide-react";
-import { profile } from "@/data/profile";
+import { getProfile } from "@/data/profile";
+import { getI18n } from "@/i18n/server";
 
-const requestPath = [
-  { label: "Client", icon: Monitor },
-  { label: "API", icon: Server },
-  { label: "Database", icon: Database },
-];
-
-export function About() {
+export async function About() {
+  const { locale, t } = await getI18n();
+  const requestPath = [
+    { label: t.about.client, icon: Monitor },
+    { label: t.about.api, icon: Server },
+    { label: t.about.database, icon: Database },
+  ];
   return (
     <section
       id="about"
@@ -17,7 +18,7 @@ export function About() {
       <div>
         <h2
           id="about-heading"
-          className="flex items-center gap-3 text-3xl font-semibold tracking-[-0.04em] lg:text-4xl"
+          className="flex items-center gap-3 text-3xl font-semibold tracking-[-0.04em] lg:text-4xl rtl:tracking-normal"
         >
           <span
             aria-hidden
@@ -25,13 +26,13 @@ export function About() {
           >
             {"//"}
           </span>
-          About me
+          {t.about.title}
         </h2>
         <p className="mt-5 text-pretty text-muted leading-relaxed lg:text-lg lg:leading-[1.75]">
-          {profile.about}
+          {getProfile(locale).about}
         </p>
       </div>
-      <ol aria-label="Request flow" className="flex justify-between">
+      <ol aria-label={t.about.flow} dir="ltr" className="flex justify-between">
         {requestPath.map(({ label, icon: Icon }) => (
           <li
             key={label}

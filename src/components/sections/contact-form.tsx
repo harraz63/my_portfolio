@@ -1,56 +1,40 @@
 "use client";
 
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useState, useTransition } from "react";
 import { Send } from "lucide-react";
+import { type ContactResult, sendContactMessage } from "@/lib/contact";
+import type { Dictionary } from "@/i18n/dictionary";
 
-type Status = "idle" | "sending" | "sent" | "error" | "inactive";
+type Props = { recipient: string; labels: Dictionary["contact"]["form"] };
 
-export function ContactForm({ recipient }: { recipient: string }) {
-  const [status, setStatus] = useState<Status>("idle");
-  const pending = status === "sending";
+export function ContactForm({ recipient, labels }: Props) {
+  const [status, setStatus] = useState<ContactResult | "idle">("idle");
+  const [pending, startTransition] = useTransition();
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (pending) return;
-
     const form = event.currentTarget;
     const fields = new FormData(form);
-    if (fields.get("_honey")) return;
-
-    setStatus("sending");
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: fields,
-        signal: AbortSignal.timeout(15000),
-      });
-      const result = await response.json();
-      if (/activat|confirm your email/i.test(result.message)) {
-        setStatus("inactive");
-      } else if (
-        response.ok &&
-        (result.success === true || result.success === "true")
-      ) {
-        form.reset();
-        setStatus("sent");
-      } else {
+    startTransition(async () => {
+      try {
+        const result = await sendContactMessage(fields);
+        if (result === "sent") form.reset();
+        setStatus(result);
+      } catch {
         setStatus("error");
       }
-    } catch {
-      setStatus("error");
-    }
+    });
   }
+
+  const failed = status !== "idle" && status !== "sent";
 
   return (
     <form
-      action={`https://formsubmit.co/ajax/${recipient}`}
-      method="post"
       onSubmit={submit}
       onInput={() => setStatus("idle")}
       className="rounded-2xl border border-line bg-panel p-5 sm:p-8"
     >
-      <input type="hidden" name="_subject" value="New portfolio message" />
       <input
         type="text"
         name="_honey"
@@ -60,7 +44,7 @@ export function ContactForm({ recipient }: { recipient: string }) {
       />
       <fieldset disabled={pending} className="grid gap-5">
         <label className="grid gap-2 text-sm font-medium">
-          Name
+          {labels.name}
           <input
             name="name"
             required
@@ -71,18 +55,19 @@ export function ContactForm({ recipient }: { recipient: string }) {
           />
         </label>
         <label className="grid gap-2 text-sm font-medium">
-          Email
+          {labels.email}
           <input
             name="email"
             required
             type="email"
+            dir="ltr"
             autoComplete="email"
             maxLength={254}
-            className="contact-field"
+            className="contact-field rtl:text-end"
           />
         </label>
         <label className="grid gap-2 text-sm font-medium">
-          Message
+          {labels.message}
           <textarea
             name="message"
             required
@@ -92,7 +77,7 @@ export function ContactForm({ recipient }: { recipient: string }) {
             onChange={(event) => {
               const field = event.currentTarget;
               field.setCustomValidity(
-                field.value.trim() ? "" : "Enter a message.",
+                field.value.trim() ? "" : labels.emptyMessage,
               );
             }}
           />
@@ -101,26 +86,20 @@ export function ContactForm({ recipient }: { recipient: string }) {
           type="submit"
           className="action bg-ink text-white hover:bg-[#38393a] disabled:cursor-wait disabled:bg-muted"
         >
-          <Send aria-hidden size={18} />
-          {pending ? "Sending…" : "Send message"}
+          <Send aria-hidden size={18} className="rtl:-scale-x-100" />
+          {pending ? labels.sending : labels.send}
         </button>
       </fieldset>
       <div role="status" className="text-sm font-medium">
-        {status === "sent" && (
+        {status === "sent" && <p className="mt-4">{labels.sent}</p>}
+        {failed && (
           <p className="mt-4">
-            Thanks for reaching out. Your message was submitted.
-          </p>
-        )}
-        {(status === "error" || status === "inactive") && (
-          <p className="mt-4">
-            {status === "inactive"
-              ? "This form is awaiting email activation."
-              : "I couldn’t confirm delivery."}{" "}
-            Please email{" "}
-            <a className="underline" href={`mailto:${recipient}`}>
+            {status === "limited" ? labels.limited : labels.error}{" "}
+            {labels.fallback}{" "}
+            <a className="underline" dir="ltr" href={`mailto:${recipient}`}>
               {recipient}
-            </a>{" "}
-            directly.
+            </a>
+            {labels.directly && ` ${labels.directly}`}
           </p>
         )}
       </div>

@@ -1,142 +1,279 @@
+import type { Locale } from "@/i18n/config";
+
 export const profile = {
   name: "Ahmed Harraz",
-  location: "Cairo",
-  availability: "Available",
-  role: "Software Engineer",
-  specialty: "Backend Developer",
-  intro:
-    "I build backend systems that verify payments, track orders in real time, and prevent double bookings.",
-  about:
-    "I work on the parts of an application where timing matters. What happens if two guests try to book the same property, or a payment provider sends the same notification twice? At Penta-K, I use TypeScript, PostgreSQL, and Redis to handle cases like these.",
   github: "harraz63",
   linkedin: "https://www.linkedin.com/in/ahmed-harraz/",
   email: "aharraz63@gmail.com",
   phone: "+20 111 145 4364",
-  contactIntro:
-    "Have a project in mind, an engineering role to discuss, or a question about backend architecture? I’d love to hear from you.",
   resume: "/Ahmed-Harraz-CV.pdf",
-  languages: "Arabic (native) and English (professional working proficiency)",
 };
 
-export const tools = [
-  { area: "Languages", items: ["TypeScript", "JavaScript", "SQL"] },
-  {
-    area: "Backend & APIs",
-    items: [
-      "Node.js",
-      "NestJS",
-      "Express.js",
-      "Fastify",
-      "REST APIs",
-      "GraphQL",
-      "OpenAPI",
-      "Swagger",
-    ],
-  },
-  {
-    area: "Databases & ORMs",
-    items: [
-      "PostgreSQL",
-      "Redis",
-      "MongoDB",
-      "MySQL",
-      "Firebase",
-      "TypeORM",
-      "Prisma",
-      "Mongoose",
-    ],
-  },
-  {
-    area: "Messaging & real-time",
-    items: ["Socket.IO", "BullMQ", "WebSockets", "Event Emitters"],
-  },
-  {
-    area: "Payments & authentication",
-    items: ["Paymob", "Kashir", "OAuth2", "JWT"],
-  },
-  {
-    area: "Frontend",
-    items: ["Next.js", "React", "Tailwind CSS", "next-intl"],
-  },
-  {
-    area: "Testing & delivery",
-    items: [
-      "Jest",
-      "Prettier",
-      "Git",
-      "Postman",
-      "Docker",
-      "Docker Compose",
-      "Jenkins",
-    ],
-  },
-];
-
-export const skills = [
-  {
-    title: "Backend architecture",
-    description:
-      "I use domain-driven design (DDD), SOLID principles, and Clean Architecture to keep business rules independent of databases and HTTP handlers.",
-  },
-  {
-    title: "Concurrency & payments",
-    description:
-      "I use PostgreSQL row locks to allocate inventory and idempotent operations to handle retries. I also verify payment callbacks and reconcile transactions.",
-  },
-  {
-    title: "Identity & access",
-    description:
-      "I build sign-in flows with JWT and OAuth 2.0, rotate refresh tokens, and enforce role-based permissions.",
-  },
-  {
-    title: "Event-driven architecture (EDA)",
-    description:
-      "I use events to separate background tasks from incoming requests. BullMQ handles retries while Socket.IO delivers chat messages and live order updates.",
-  },
-  {
-    title: "Code Review",
-    description:
-      "I review changes for edge cases, readability, and test coverage, especially where requests can fail or run concurrently.",
-  },
-  {
-    title: "API Documentation",
-    description:
-      "I document request formats, responses, and error cases with OpenAPI and Swagger so frontend developers can integrate with the API.",
-  },
-];
-
-export const experience = [
-  {
-    organization: "Penta-K",
+const profileText = {
+  en: {
+    name: "Ahmed Harraz",
+    location: "Cairo · Remote",
+    availability: "Open to backend roles",
     role: "Software Engineer",
-    period: "Jul 2026 – Present",
-    arrangement: "On-site",
-    details: [
-      "Build backend services for Call99, QR QAR, and Mabeet, along with Mabeet’s Arabic and English booking website.",
-      "Apply a shared NestJS architecture across products, including audit logs, feature flags, and localized responses.",
-      "Set up a two-network Docker Compose environment for local development and refactored authentication flows.",
-    ],
+    specialty: "Backend Developer",
+    // Text between ** markers is emphasized in the hero.
+    intro:
+      "I build backend systems that **verify payments**, **track orders in real time**, and **prevent double bookings**.",
+    about:
+      "I work on the parts of an application where timing matters. What happens if two guests try to book the same property, or a payment provider sends the same notification twice? At Penta-K, I use TypeScript, PostgreSQL, and Redis to handle cases like these.",
+    contactIntro:
+      "Have a project in mind, an engineering role to discuss, or a question about backend architecture? I’d love to hear from you.",
+    languages: "Arabic (native) and English (professional working proficiency)",
   },
-];
+  ar: {
+    name: "أحمد حرّاز",
+    location: "القاهرة · عن بُعد",
+    availability: "متاح لوظائف الـ Backend",
+    role: "مهندس برمجيات",
+    specialty: "مطوّر Backend",
+    intro:
+      "أبني أنظمة Backend **تتحقق من المدفوعات**، و**تتابع الطلبات لحظيًا**، و**تمنع الحجز المزدوج**.",
+    about:
+      "أعمل على أجزاء التطبيق التي يكون فيها التوقيت حاسمًا. ماذا يحدث لو حاول ضيفان حجز العقار نفسه في اللحظة نفسها، أو أرسلت بوابة الدفع الإشعار نفسه مرتين؟ في Penta-K أستخدم TypeScript وPostgreSQL وRedis للتعامل مع حالات كهذه.",
+    contactIntro:
+      "لديك مشروع، أو وظيفة هندسية تود مناقشتها، أو سؤال عن معمارية الـ Backend؟ يسعدني أن أسمع منك.",
+    languages: "العربية (اللغة الأم) والإنجليزية (إجادة مهنية)",
+  },
+} satisfies Record<Locale, unknown>;
 
-export const education = [
-  {
-    school: "Tanta University",
-    program: "B.Sc. in Computer Science",
-    date: "Jun 2026",
-    detail:
-      "Faculty of Computers and Information. I graduated with a grade of Very Good and studied algorithms, data structures, databases, and object-oriented programming.",
+export const getProfile = (locale: Locale) => ({
+  ...profile,
+  ...profileText[locale],
+});
+
+const toolItems = {
+  languages: ["TypeScript", "JavaScript", "SQL"],
+  backend: [
+    "Node.js",
+    "NestJS",
+    "Express.js",
+    "Fastify",
+    "REST APIs",
+    "GraphQL",
+    "OpenAPI",
+    "Swagger",
+  ],
+  databases: [
+    "PostgreSQL",
+    "Redis",
+    "MongoDB",
+    "MySQL",
+    "Firebase",
+    "TypeORM",
+    "Prisma",
+    "Mongoose",
+  ],
+  messaging: ["Socket.IO", "BullMQ", "WebSockets", "Event Emitters"],
+  payments: ["Paymob", "Kashir", "OAuth2", "JWT"],
+  frontend: ["Next.js", "React", "Tailwind CSS", "next-intl"],
+  delivery: [
+    "Jest",
+    "Prettier",
+    "Git",
+    "Postman",
+    "Docker",
+    "Docker Compose",
+    "Jenkins",
+  ],
+};
+
+const toolAreas: Record<Locale, Record<keyof typeof toolItems, string>> = {
+  en: {
+    languages: "Languages",
+    backend: "Backend & APIs",
+    databases: "Databases & ORMs",
+    messaging: "Messaging & real-time",
+    payments: "Payments & authentication",
+    frontend: "Frontend",
+    delivery: "Testing & delivery",
   },
-  {
-    school: "Route Academy",
-    program: "Backend Development Program",
-    date: "2025",
-    detail: "Backend development and REST API design.",
+  ar: {
+    languages: "لغات البرمجة",
+    backend: "الـ Backend والـ APIs",
+    databases: "قواعد البيانات والـ ORMs",
+    messaging: "الرسائل والاتصال اللحظي",
+    payments: "المدفوعات والمصادقة",
+    frontend: "الواجهات الأمامية",
+    delivery: "الاختبار والنشر",
   },
-  {
-    school: "Coademy",
-    program: "Competitive Programming Training",
-    date: "Nov 2023",
-    detail: "Problem solving, data structures, and algorithms.",
-  },
-];
+};
+
+export const getTools = (locale: Locale) =>
+  (Object.keys(toolItems) as (keyof typeof toolItems)[]).map((key) => ({
+    area: toolAreas[locale][key],
+    items: toolItems[key],
+  }));
+
+const skills: Record<Locale, { title: string; description: string }[]> = {
+  en: [
+    {
+      title: "Backend architecture",
+      description:
+        "I use domain-driven design (DDD), SOLID principles, and Clean Architecture to keep business rules independent of databases and HTTP handlers.",
+    },
+    {
+      title: "Concurrency & payments",
+      description:
+        "I use PostgreSQL row locks to allocate inventory and idempotent operations to handle retries. I also verify payment callbacks and reconcile transactions.",
+    },
+    {
+      title: "Identity & access",
+      description:
+        "I build sign-in flows with JWT and OAuth 2.0, rotate refresh tokens, and enforce role-based permissions.",
+    },
+    {
+      title: "Event-driven architecture (EDA)",
+      description:
+        "I use events to separate background tasks from incoming requests. BullMQ handles retries while Socket.IO delivers chat messages and live order updates.",
+    },
+    {
+      title: "Code Review",
+      description:
+        "I review changes for edge cases, readability, and test coverage, especially where requests can fail or run concurrently.",
+    },
+    {
+      title: "API Documentation",
+      description:
+        "I document request formats, responses, and error cases with OpenAPI and Swagger so frontend developers can integrate with the API.",
+    },
+  ],
+  ar: [
+    {
+      title: "معمارية الـ Backend",
+      description:
+        "أستخدم التصميم الموجّه بالمجال (DDD) ومبادئ SOLID والـ Clean Architecture لأبقي قواعد العمل مستقلة عن قاعدة البيانات وعن طبقة HTTP.",
+    },
+    {
+      title: "التزامن والمدفوعات",
+      description:
+        "أستخدم أقفال الصفوف في PostgreSQL لتخصيص المخزون، وعمليات Idempotent للتعامل مع إعادة المحاولة. كما أتحقق من إشعارات الدفع وأطابق المعاملات.",
+    },
+    {
+      title: "الهوية والصلاحيات",
+      description:
+        "أبني مسارات تسجيل الدخول باستخدام JWT وOAuth 2.0، وأدوّر الـ Refresh Tokens، وأطبّق صلاحيات مبنية على الأدوار.",
+    },
+    {
+      title: "المعمارية المبنية على الأحداث (EDA)",
+      description:
+        "أستخدم الأحداث لفصل المهام الخلفية عن الطلبات الواردة؛ يتولى BullMQ إعادة المحاولة بينما يوصل Socket.IO رسائل المحادثة وتحديثات الطلبات لحظيًا.",
+    },
+    {
+      title: "مراجعة الكود",
+      description:
+        "أراجع التعديلات بحثًا عن الحالات الحدّية ووضوح الكود وتغطية الاختبارات، خاصةً حيث يمكن أن تفشل الطلبات أو تعمل بالتوازي.",
+    },
+    {
+      title: "توثيق الـ API",
+      description:
+        "أوثّق صيغ الطلبات والاستجابات وحالات الخطأ باستخدام OpenAPI وSwagger ليتمكن مطورو الواجهات من الربط مع الـ API بسهولة.",
+    },
+  ],
+};
+
+export const getSkills = (locale: Locale) => skills[locale];
+
+type Job = {
+  organization: string;
+  role: string;
+  period: string;
+  arrangement: string;
+  details: string[];
+};
+
+const experience: Record<Locale, Job[]> = {
+  en: [
+    {
+      organization: "Penta-K",
+      role: "Software Engineer",
+      period: "Jul 2026 – Present",
+      arrangement: "On-site",
+      details: [
+        "Build backend services for Call99, QR QAR, and Mabeet, along with Mabeet’s Arabic and English booking website.",
+        "Apply a shared NestJS architecture across products, including audit logs, feature flags, and localized responses.",
+        "Set up a two-network Docker Compose environment for local development and refactored authentication flows.",
+      ],
+    },
+  ],
+  ar: [
+    {
+      organization: "Penta-K",
+      role: "مهندس برمجيات",
+      period: "يوليو 2026 – حتى الآن",
+      arrangement: "من المقر",
+      details: [
+        "أبني خدمات الـ Backend لكل من Call99 وQR QAR وMabeet، إلى جانب موقع الحجز الخاص بـ Mabeet باللغتين العربية والإنجليزية.",
+        "أطبّق معمارية NestJS موحّدة عبر المنتجات تشمل سجلات التدقيق (Audit Logs) والـ Feature Flags والاستجابات متعددة اللغات.",
+        "أعددت بيئة Docker Compose بشبكتين للتطوير المحلي، وأعدت هيكلة مسارات المصادقة.",
+      ],
+    },
+  ],
+};
+
+export const getExperience = (locale: Locale) => experience[locale];
+
+type Study = { school: string; program: string; date: string; detail: string };
+
+const education: Record<Locale, Study[]> = {
+  en: [
+    {
+      school: "Tanta University",
+      program: "B.Sc. in Computer Science",
+      date: "Jun 2026",
+      detail:
+        "Faculty of Computers and Information. I graduated with a grade of Very Good and studied algorithms, data structures, databases, and object-oriented programming.",
+    },
+    {
+      school: "Route Academy",
+      program: "Backend Development Program",
+      date: "2025",
+      detail: "Backend development and REST API design.",
+    },
+    {
+      school: "Coademy",
+      program: "Competitive Programming Training",
+      date: "Nov 2023",
+      detail: "Problem solving, data structures, and algorithms.",
+    },
+  ],
+  ar: [
+    {
+      school: "جامعة طنطا",
+      program: "بكالوريوس علوم الحاسب",
+      date: "يونيو 2026",
+      detail:
+        "كلية الحاسبات والمعلومات. تخرجت بتقدير جيد جدًا، ودرست الخوارزميات وهياكل البيانات وقواعد البيانات والبرمجة كائنية التوجه.",
+    },
+    {
+      school: "Route Academy",
+      program: "برنامج تطوير الـ Backend",
+      date: "2025",
+      detail: "تطوير الـ Backend وتصميم الـ REST APIs.",
+    },
+    {
+      school: "Coademy",
+      program: "تدريب البرمجة التنافسية",
+      date: "نوفمبر 2023",
+      detail: "حل المشكلات وهياكل البيانات والخوارزميات.",
+    },
+  ],
+};
+
+export const getEducation = (locale: Locale) => education[locale];
+
+/**
+ * Quotes from people you have worked with. The section stays hidden while
+ * this list is empty. Only add quotes you have permission to publish.
+ */
+type Testimonial = {
+  quote: Record<Locale, string>;
+  name: string;
+  title: Record<Locale, string>;
+};
+
+export const testimonials: Testimonial[] = [];
