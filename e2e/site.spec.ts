@@ -51,14 +51,70 @@ test("screenshots open in a lightbox", async ({ page }) => {
   await expect(dialog).toBeHidden();
 });
 
-test("notes are readable and Arabic URLs redirect to them", async ({
+for (const slug of [
+  "preventing-double-bookings",
+  "verifying-payment-callbacks",
+]) {
+  test(`note keeps its language and code direction: ${slug}`, async ({
+    page,
+    isMobile,
+  }) => {
+    await page.goto("/ar/notes/" + slug);
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+    await expect(page.locator("h1")).toHaveText(/[ء-ي]/);
+    await expect(page.locator("pre").first()).toHaveAttribute("dir", "ltr");
+    if (isMobile)
+      await page.locator("button[aria-controls=navigation]").click();
+    await page.locator("a[hreflang=en]:visible").click();
+    await expect(page).toHaveURL(new RegExp("/notes/" + slug + "$"));
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    if (isMobile)
+      await page.locator("button[aria-controls=navigation]").click();
+    await page.locator("a[hreflang=ar]:visible").click();
+    await expect(page).toHaveURL(new RegExp("/ar/notes/" + slug + "$"));
+    await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  });
+}
+
+test("switching language keeps the visible home section", async ({
   page,
+  isMobile,
 }) => {
-  await page.goto("/ar/notes/preventing-double-bookings");
-  await expect(page).toHaveURL(/\/notes\/preventing-double-bookings$/);
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "double bookings",
-  );
+  await page.goto("/#projects");
+  if (isMobile) await page.locator("button[aria-controls=navigation]").click();
+  const link = page.locator("a[hreflang=ar]:visible");
+  await expect(link).toHaveAttribute("href", "/ar#projects");
+  await link.click();
+  await expect(page).toHaveURL(/\/ar#projects$/);
+  await expect(page.locator("#projects-heading")).toBeInViewport();
+});
+
+test("English pages resolve directly and prefixed URLs redirect once", async ({
+  request,
+}) => {
+  for (const path of [
+    "/",
+    "/projects/mabeet",
+    "/notes/preventing-double-bookings",
+  ]) {
+    const direct = await request.get(path, { maxRedirects: 0 });
+    expect(direct.status()).toBe(200);
+    const prefixed = await request.get(path === "/" ? "/en" : "/en" + path, {
+      maxRedirects: 0,
+    });
+    expect(prefixed.status()).toBe(308);
+    expect(prefixed.headers().location).toBe(path);
+  }
+});
+
+test("Arabic sticker identifiers stay on one line", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/ar/projects/qr-qar");
+  const code = page.getByText("QR-1042", { exact: true });
+  await expect(code).toHaveCSS("white-space", "nowrap");
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth),
+  ).toBeLessThanOrEqual(320);
 });
 
 test("CV, sitemap and robots are served", async ({ request }) => {

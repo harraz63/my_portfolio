@@ -16,7 +16,13 @@ html {
   --stack-side: #dedfdb;
   --stack-top: white;
   --role: #cc430d;
-  scroll-padding-top: 5.25rem;
+}
+
+/* Offset content targets without moving the page when the sticky menu gets focus. */
+main,
+main > section[id],
+main :focus-visible {
+  scroll-margin-top: 5.25rem;
 }
 
 body {

@@ -27,10 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { ...bilingual(path, 0.7), url: siteUrl + localize("ar", path) },
       ];
     }),
-    ...notes.map(({ slug, date }) => ({
-      url: `${siteUrl}/notes/${slug}`,
-      lastModified: date,
-      priority: 0.7,
-    })),
+    ...notes.flatMap(({ slug, date }) => {
+      const path = `/notes/${slug}`;
+      const entry = { ...bilingual(path, 0.7), lastModified: date };
+      return [entry, { ...entry, url: siteUrl + localize("ar", path) }];
+    }),
   ];
 }

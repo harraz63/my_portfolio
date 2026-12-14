@@ -55,7 +55,6 @@ const en = {
     notes: "Notes",
     notesIntro: "Short write-ups on the backend problems behind my projects.",
     readNote: "Read note",
-    englishOnly: "",
     minutes: (count: number) => `${count} min read`,
   },
   notes: {
@@ -126,9 +125,9 @@ const ar: Dictionary = {
   about: {
     title: "نبذة عني",
     flow: "مسار الطلب",
-    client: "Client",
-    api: "API",
-    database: "Database",
+    client: "المستخدم",
+    api: "الخادم",
+    database: "البيانات",
   },
   projects: {
     title: "المشاريع",
@@ -153,9 +152,9 @@ const ar: Dictionary = {
     viewGithub: (user) => `زُر حساب ‎@${user} على GitHub`,
     testimonials: "آراء الزملاء",
     notes: "مقالات",
-    notesIntro: "شروحات قصيرة لمشكلات الـ Backend التي واجهتها في مشاريعي.",
+    notesIntro:
+      "مقالات قصيرة عن مشكلات واجهتها في تطوير الأنظمة الخلفية وكيف حللتها.",
     readNote: "اقرأ المقال",
-    englishOnly: "بالإنجليزية",
     minutes: (count) => `قراءة في ${count} دقائق`,
   },
   notes: {

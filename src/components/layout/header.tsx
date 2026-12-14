@@ -38,7 +38,19 @@ export function Header({ name, home, locale, labels }: HeaderProps) {
   const otherLocale: Locale = locale === "ar" ? "en" : "ar";
   const homeHash = home === "/" ? "/#" : `${home}#`;
   const progress = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState("");
+  const [sectionId, setSectionId] = useState("");
+  const active = pathname.startsWith("/projects/")
+    ? "projects"
+    : pathname.startsWith("/notes/")
+      ? "notes"
+      : sectionId === "languages-tools" || sectionId === "education"
+        ? "skills"
+        : sectionId;
+  const languageHref =
+    localize(otherLocale, pathname) +
+    (pathname === "/" && sectionId && sectionId !== "hero"
+      ? "#" + sectionId
+      : "");
 
   useEffect(() => {
     const sections = Array.from(
@@ -48,20 +60,15 @@ export function Header({ name, home, locale, labels }: HeaderProps) {
       const range = document.documentElement.scrollHeight - innerHeight;
       const fraction =
         range > 0 ? Math.min(1, Math.max(0, scrollY / range)) : 0;
-      const current = sections
-        .filter((section) => section.getBoundingClientRect().top <= 110)
-        .at(-1)?.id;
+      const current =
+        fraction >= 0.999
+          ? "contact"
+          : sections
+              .filter((section) => section.getBoundingClientRect().top <= 110)
+              .at(-1)?.id;
       if (progress.current)
         progress.current.style.transform = "scaleX(" + fraction + ")";
-      if (pathname.startsWith("/projects/")) setActive("projects");
-      else if (pathname.startsWith("/notes/")) setActive("notes");
-      else if (fraction >= 0.999) setActive("contact");
-      else
-        setActive(
-          current === "languages-tools" || current === "education"
-            ? "skills"
-            : (current ?? ""),
-        );
+      setSectionId(current ?? "");
     }
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -70,7 +77,7 @@ export function Header({ name, home, locale, labels }: HeaderProps) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, [pathname]);
+  }, [pathname, locale]);
 
   function toggleTheme() {
     const dark = document.documentElement.classList.toggle("dark");
@@ -80,11 +87,6 @@ export function Header({ name, home, locale, labels }: HeaderProps) {
       // The theme still works when storage is blocked.
     }
   }
-
-  const initials = name
-    .split(" ")
-    .map((part) => part[0])
-    .join("");
 
   function followLink(event: MouseEvent<HTMLAnchorElement>) {
     setExpanded(false);
@@ -116,7 +118,9 @@ export function Header({ name, home, locale, labels }: HeaderProps) {
           <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-accent text-white">
             <Terminal size={24} strokeWidth={2.6} aria-hidden />
           </span>
-          <span className="min-[460px]:hidden">{initials}</span>
+          <span dir="ltr" className="min-[460px]:hidden">
+            AH
+          </span>
           <span className="hidden min-[460px]:inline">{name}</span>
         </Link>
         <button
@@ -147,7 +151,7 @@ export function Header({ name, home, locale, labels }: HeaderProps) {
             </Link>
           ))}
           <Link
-            href={localize(otherLocale, pathname)}
+            href={languageHref}
             hrefLang={otherLocale}
             lang={otherLocale}
             aria-label={labels.switchLanguageLabel}
@@ -168,7 +172,7 @@ export function Header({ name, home, locale, labels }: HeaderProps) {
           <Sun className="sun" size={20} aria-hidden />
         </button>
         <Link
-          href={localize(otherLocale, pathname)}
+          href={languageHref}
           hrefLang={otherLocale}
           lang={otherLocale}
           aria-label={labels.switchLanguageLabel}

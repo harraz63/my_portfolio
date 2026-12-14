@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getNote, notes } from "@/content/notes";
 import { getProject } from "@/content/projects";
 import { profile } from "@/data/profile";
-import { siteUrl } from "@/i18n/config";
+import { alternates, localize, siteUrl } from "@/i18n/config";
 import { getI18n } from "@/i18n/server";
 
 export const dynamicParams = false;
@@ -14,22 +14,21 @@ export function generateStaticParams() {
   return notes.map(({ slug }) => ({ slug }));
 }
 
-// Notes are written in English only; the Arabic URL points to that version.
 async function load({ params }: PageProps<"/[lang]/notes/[slug]">) {
-  const { lang, slug } = await params;
-  const note = getNote(slug) ?? notFound();
-  if (lang !== "en") permanentRedirect(`/notes/${slug}`);
-  return note;
+  const { slug } = await params;
+  const { locale, t } = await getI18n();
+  const note = getNote(locale, slug) ?? notFound();
+  return { note, locale, t };
 }
 
 export async function generateMetadata(
   props: PageProps<"/[lang]/notes/[slug]">,
 ): Promise<Metadata> {
-  const note = await load(props);
+  const { note, locale } = await load(props);
   return {
     title: note.title,
     description: note.summary,
-    alternates: { canonical: `/notes/${note.slug}` },
+    alternates: alternates(locale, `/notes/${note.slug}`),
     openGraph: {
       type: "article",
       publishedTime: note.date,
@@ -41,9 +40,8 @@ export async function generateMetadata(
 export default async function NotePage(
   props: PageProps<"/[lang]/notes/[slug]">,
 ) {
-  const note = await load(props);
-  const { t } = await getI18n();
-  const project = getProject("en", note.project);
+  const { note, locale, t } = await load(props);
+  const project = getProject(locale, note.project);
   const article = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -51,7 +49,8 @@ export default async function NotePage(
     description: note.summary,
     datePublished: note.date,
     author: { "@type": "Person", name: profile.name, url: siteUrl },
-    url: `${siteUrl}/notes/${note.slug}`,
+    inLanguage: locale,
+    url: siteUrl + localize(locale, `/notes/${note.slug}`),
   };
 
   return (
@@ -63,21 +62,23 @@ export default async function NotePage(
         }}
       />
       <Link
-        href="/#notes"
+        href={localize(locale, "/#notes")}
         className="inline-flex items-center gap-2 font-medium text-ink hover:underline"
       >
-        <ArrowLeft size={18} aria-hidden /> {t.notes.back}
+        <ArrowLeft size={18} className="rtl:-scale-x-100" aria-hidden />{" "}
+        {t.notes.back}
       </Link>
       <header className="my-10">
         <p className="mb-3 text-[15px] font-semibold text-muted">
           <time dateTime={note.date}>
-            {new Intl.DateTimeFormat("en-GB", { dateStyle: "long" }).format(
-              new Date(note.date),
-            )}
+            {new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-GB", {
+              dateStyle: "long",
+              timeZone: "UTC",
+            }).format(new Date(note.date))}
           </time>{" "}
           · {t.sections.minutes(note.minutes)}
         </p>
-        <h1 className="text-4xl leading-[1.1] font-semibold tracking-tighter text-balance sm:text-5xl">
+        <h1 className="text-4xl leading-[1.1] font-semibold tracking-tighter text-balance rtl:leading-snug rtl:tracking-normal sm:text-5xl">
           {note.title}
         </h1>
         <p className="mt-5 text-xl leading-relaxed text-muted">
@@ -91,7 +92,7 @@ export default async function NotePage(
               return (
                 <h2
                   key={index}
-                  className="mt-10 mb-3 text-2xl font-semibold tracking-tight text-ink"
+                  className="mt-10 mb-3 text-2xl font-semibold tracking-tight text-ink rtl:tracking-normal"
                 >
                   {block.text}
                 </h2>
@@ -99,6 +100,7 @@ export default async function NotePage(
             case "code":
               return (
                 <pre
+                  dir="ltr"
                   key={index}
                   className="my-6 overflow-x-auto rounded-xl border border-line bg-panel p-5 font-mono text-[15px] leading-relaxed text-ink"
                 >
@@ -116,11 +118,11 @@ export default async function NotePage(
       </div>
       {project && (
         <Link
-          href={`/projects/${project.slug}`}
+          href={localize(locale, `/projects/${project.slug}`)}
           className="mt-12 flex items-center justify-between gap-4 border-t border-line pt-7 font-medium hover:underline"
         >
           {t.projects.view} · {project.title}
-          <ArrowRight size={20} aria-hidden />
+          <ArrowRight size={20} className="rtl:-scale-x-100" aria-hidden />
         </Link>
       )}
     </article>

@@ -7,7 +7,7 @@ const text = {
     orderA: "Order A",
     orderB: "Order B",
     lockedA: "Locked by A",
-    lockedB: "Skipped by A’s lock → locked by B",
+    lockedB: "Locked by B",
     available: "Available",
   },
   ar: {
@@ -15,7 +15,7 @@ const text = {
     orderA: "الطلب A",
     orderB: "الطلب B",
     lockedA: "مقفل بواسطة A",
-    lockedB: "تخطّى قفل A ← مقفل بواسطة B",
+    lockedB: "مقفل بواسطة B",
     available: "متاح",
   },
 };
@@ -31,7 +31,7 @@ export function StickerAllocation({ locale }: { locale: Locale }) {
   ];
   return (
     <figure className="rounded-2xl border border-line bg-panel p-5 shadow-xl shadow-black/5 sm:p-7">
-      <div className="mb-5 flex gap-3">
+      <div className="mb-5 flex flex-wrap gap-3">
         {[t.orderA, t.orderB].map((order, index) => (
           <span
             key={order}
@@ -48,7 +48,7 @@ export function StickerAllocation({ locale }: { locale: Locale }) {
         {rows.map(({ id, owner, note }) => (
           <li
             key={id}
-            className={`flex items-center gap-3 rounded-lg border px-3.5 py-3 ${
+            className={`flex flex-wrap items-center gap-2 rounded-lg border px-3 py-3 sm:gap-3 ${
               owner === "A"
                 ? "border-accent/50 bg-accent/10"
                 : owner === "B"
@@ -57,7 +57,10 @@ export function StickerAllocation({ locale }: { locale: Locale }) {
             }`}
           >
             <QrCode size={18} aria-hidden className="shrink-0" />
-            <span dir="ltr" className="font-semibold">
+            <span
+              dir="ltr"
+              className="shrink-0 font-semibold whitespace-nowrap"
+            >
               {id}
             </span>
             <span className="ms-auto flex items-center gap-1.5 text-end font-sans text-xs sm:text-sm">

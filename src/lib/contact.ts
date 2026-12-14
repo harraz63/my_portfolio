@@ -1,25 +1,12 @@
 "use server";
 
+import { isContactLimited } from "./contact-limit";
 import { headers } from "next/headers";
 import { profile } from "@/data/profile";
 import { siteUrl } from "@/i18n/config";
 
 export type ContactResult =
   "sent" | "invalid" | "limited" | "inactive" | "error";
-
-// Best effort: each server instance keeps its own window.
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 3;
-const recent = new Map<string, number[]>();
-
-function isLimited(key: string) {
-  const now = Date.now();
-  const times = (recent.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (times.length >= MAX_PER_WINDOW) return true;
-  recent.set(key, [...times, now]);
-  if (recent.size > 5000) recent.clear();
-  return false;
-}
 
 const text = (value: FormDataEntryValue | null) =>
   typeof value === "string" ? value.trim() : "";
@@ -103,9 +90,8 @@ export async function sendContactMessage(
     requestHeaders.get("x-forwarded-for")?.split(",")[0].trim() ||
     requestHeaders.get("x-real-ip") ||
     "unknown";
-  if (isLimited(ip)) return "limited";
-
   try {
+    if (await isContactLimited(ip)) return "limited";
     const apiKey = process.env.RESEND_API_KEY;
     return apiKey
       ? await sendWithResend(apiKey, message)
