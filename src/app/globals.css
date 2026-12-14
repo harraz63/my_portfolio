@@ -7,7 +7,7 @@
   --color-muted: #535557;
   --color-line: #dcdcd7;
   --color-accent: #fa571c;
-  --font-sans: "Geist Variable", Arial, sans-serif;
+  --font-sans: "Geist Variable", "Noto Sans Arabic Variable", Arial, sans-serif;
 }
 
 html {
@@ -16,7 +16,13 @@ html {
   --stack-side: #dedfdb;
   --stack-top: white;
   --role: #cc430d;
-  scroll-padding-top: 5.25rem;
+}
+
+/* Offset content targets without moving the page when the sticky menu gets focus. */
+main,
+main > section[id],
+main :focus-visible {
+  scroll-margin-top: 5.25rem;
 }
 
 body {
@@ -71,7 +77,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   .hero-role span {
     overflow: hidden;
-    border-right: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
     animation: type-role 1.25s steps(17) 3s backwards;
   }
 
@@ -102,6 +108,21 @@ body {
     width: 100%;
     border-color: currentColor;
   }
+}
+
+/* The typing effect is tuned to the English role; Arabic shows it plainly. */
+[dir="rtl"] .hero-role {
+  width: auto;
+  font-family: var(--font-sans);
+}
+
+[dir="rtl"] .hero-role [aria-hidden] {
+  display: none;
+}
+
+[dir="rtl"] .hero-role span {
+  animation: none;
+  border: 0;
 }
 
 /* The button follows the block's silhouette so the layers below stay clickable. */

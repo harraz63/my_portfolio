@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 
-export function CopyEmail({ email }: { email: string }) {
+type Labels = { copy: string; copied: string; failed: string };
+
+export function CopyEmail({
+  email,
+  labels,
+}: {
+  email: string;
+  labels: Labels;
+}) {
   const [status, setStatus] = useState("");
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
@@ -11,9 +19,9 @@ export function CopyEmail({ email }: { email: string }) {
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setStatus("Copied");
+      setStatus(labels.copied);
     } catch {
-      setStatus("Select the address to copy it manually.");
+      setStatus(labels.failed);
     }
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setStatus(""), 3000);
@@ -24,11 +32,11 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        aria-label="Copy email address"
-        title="Copy email address"
-        className="absolute top-1/2 right-10 grid size-10 -translate-y-1/2 place-items-center rounded-lg bg-paper hover:text-accent"
+        aria-label={labels.copy}
+        title={labels.copy}
+        className="absolute top-1/2 end-10 grid size-10 -translate-y-1/2 place-items-center rounded-lg bg-paper hover:text-accent"
       >
-        {status === "Copied" ? (
+        {status === labels.copied ? (
           <Check size={19} aria-hidden />
         ) : (
           <Copy size={19} aria-hidden />
@@ -36,7 +44,7 @@ export function CopyEmail({ email }: { email: string }) {
       </button>
       <span
         role="status"
-        className="absolute right-0 bottom-full rounded-md bg-ink text-sm text-paper not-empty:px-3 not-empty:py-2"
+        className="absolute end-0 bottom-full rounded-md bg-ink text-sm text-paper not-empty:px-3 not-empty:py-2"
       >
         {status}
       </span>

@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, FolderOpen } from "lucide-react";
-import { projects } from "@/content/projects";
+import { getProjects } from "@/content/projects";
 import { Tags } from "@/components/ui/tags";
+import { localize } from "@/i18n/config";
+import { getI18n } from "@/i18n/server";
 
-export function Projects() {
+export async function Projects() {
+  const { locale, t } = await getI18n();
   return (
     <section
       id="projects"
@@ -20,10 +23,10 @@ export function Projects() {
           className="text-accent"
           aria-hidden
         />
-        Projects
+        {t.projects.title}
       </h2>
       <div className="grid gap-4 md:grid-cols-2">
-        {projects.map(
+        {getProjects(locale).map(
           ({
             slug,
             title,
@@ -58,12 +61,16 @@ export function Projects() {
               </div>
               <footer className="mt-auto flex flex-wrap gap-x-5 border-t border-line font-semibold">
                 <Link
-                  href={`/projects/${slug}`}
-                  aria-label={`View project: ${title}`}
-                  className="mr-auto flex min-h-12 w-full items-center gap-1.5 pt-3.5 text-[15px] hover:underline min-[1151px]:w-auto"
+                  href={localize(locale, `/projects/${slug}`)}
+                  aria-label={t.projects.viewLabel(title)}
+                  className="me-auto flex min-h-12 w-full items-center gap-1.5 pt-3.5 text-[15px] hover:underline min-[1151px]:w-auto"
                 >
-                  View project
-                  <ArrowRight size={19} className="text-accent" aria-hidden />
+                  {t.projects.view}
+                  <ArrowRight
+                    size={19}
+                    className="text-accent rtl:-scale-x-100"
+                    aria-hidden
+                  />
                 </Link>
                 {links?.map(({ label, href }) => (
                   <a
@@ -76,7 +83,7 @@ export function Projects() {
                     {label}
                     <ArrowUpRight
                       size={16}
-                      className="text-accent"
+                      className="text-accent rtl:-scale-x-100"
                       aria-hidden
                     />
                   </a>
