@@ -12,6 +12,10 @@
 
 html {
   color-scheme: light;
+  --stack-front: #f6f6f3;
+  --stack-side: #dedfdb;
+  --stack-top: white;
+  --role: #cc430d;
   scroll-padding-top: 5.25rem;
 }
 
@@ -50,6 +54,7 @@ body {
 }
 
 .hero-role {
+  color: var(--role);
   display: grid;
   width: calc(17ch + 4px);
 }
@@ -165,5 +170,58 @@ button {
       color 180ms,
       background-color 180ms,
       border-color 180ms;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  --color-ink: #f7f6f2;
+  --color-muted: #b7bbc3;
+  --color-paper: #141517;
+  --color-panel: #1d1f23;
+  --color-line: #393b40;
+  --color-accent: #ff7944;
+  --stack-front: #282b31;
+  --stack-side: #202227;
+  --stack-top: #34383e;
+  --role: var(--color-accent);
+}
+
+.dark .stack-layer svg {
+  stroke: #bbbfc5;
+}
+
+.dark .stack-layer[aria-pressed="true"] {
+  --color-ink: #191919;
+  color: var(--color-ink);
+}
+
+.dark .stack-layer[aria-pressed="true"] svg {
+  stroke: currentColor;
+}
+
+.dark .action.bg-ink,
+.dark ::selection {
+  color: var(--color-paper);
+}
+
+.dark .action.bg-ink:hover {
+  background: #dadbde;
+}
+
+.dark .moon,
+html:not(.dark) .sun {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition:
+      transform 180ms,
+      border-color 180ms,
+      box-shadow 180ms;
+  }
+  .project-card:hover {
+    transform: translateY(-2px);
   }
 }

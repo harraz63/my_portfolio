@@ -25,7 +25,11 @@ function Connections() {
     <svg viewBox="0 0 560 544" aria-hidden="true" className="w-full stroke-ink">
       <defs>
         <pattern id="grid" width="88" height="44" patternUnits="userSpaceOnUse">
-          <path d="M0 0 88 44M0 44 88 0" stroke="#dcdcd7" strokeWidth=".8" />
+          <path
+            d="M0 0 88 44M0 44 88 0"
+            stroke="var(--color-line)"
+            strokeWidth=".8"
+          />
         </pattern>
         <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
           <path d="M0 5 5 0" strokeWidth="1.1" />
@@ -73,11 +77,11 @@ function Block({ label, active }: { label: string; active: boolean }) {
       strokeLinejoin="round"
     >
       <path
-        fill={active ? "var(--color-accent)" : "#f6f6f3"}
+        fill={active ? "var(--color-accent)" : "var(--stack-front)"}
         d="M-176 89v51q0 6 8 10l160 80q8 4 16 0l160-80q8-4 8-10V89Z"
       />
       <path
-        fill={active ? "black" : "#dedfdb"}
+        fill={active ? "black" : "var(--stack-side)"}
         fillOpacity={active ? ".09" : "1"}
         d="M0 178v54q4 0 8-2l160-80q8-4 8-10V89Z"
       />
@@ -85,7 +89,7 @@ function Block({ label, active }: { label: string; active: boolean }) {
         fill={
           active
             ? "color-mix(in srgb, var(--color-accent) 70%, white)"
-            : "white"
+            : "var(--stack-top)"
         }
         d="M-8 3q8-4 16 0l160 80q16 8 0 16L8 179q-8 4-16 0l-160-80q-16-8 0-16Z"
       />

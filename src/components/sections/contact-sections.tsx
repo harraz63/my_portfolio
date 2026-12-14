@@ -11,6 +11,7 @@ import {
 import { profile } from "@/data/profile";
 import { Section } from "@/components/ui/section";
 import { Contributions } from "@/components/ui/contributions";
+import { CopyEmail } from "@/components/ui/copy-email";
 import { ContactForm } from "./contact-form";
 
 const github = `https://github.com/${profile.github}`;
@@ -73,7 +74,7 @@ export function ContactSections() {
           </p>
           <ul className="mt-7 grid gap-3">
             {contacts.map(({ label, value, href, icon: Icon }) => (
-              <li key={label}>
+              <li key={label} className="relative">
                 <a
                   href={href}
                   {...(href.startsWith("https://") ? externalLink : {})}
@@ -84,7 +85,11 @@ export function ContactSections() {
                     className="shrink-0 text-accent"
                     aria-hidden
                   />
-                  <span className="min-w-0 grow">
+                  <span
+                    className={
+                      label === "Email" ? "min-w-0 grow pr-11" : "min-w-0 grow"
+                    }
+                  >
                     <span className="block text-sm text-muted">{label}</span>
                     <span className="font-medium group-hover:underline">
                       {value}
@@ -96,6 +101,7 @@ export function ContactSections() {
                     aria-hidden
                   />
                 </a>
+                {label === "Email" && <CopyEmail email={value} />}
               </li>
             ))}
           </ul>

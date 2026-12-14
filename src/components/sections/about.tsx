@@ -1,4 +1,4 @@
-import { Database, Download, Monitor, Server } from "lucide-react";
+import { Database, Monitor, Server } from "lucide-react";
 import { profile } from "@/data/profile";
 
 const requestPath = [
@@ -30,13 +30,6 @@ export function About() {
         <p className="mt-5 text-pretty text-muted leading-relaxed lg:text-lg lg:leading-[1.75]">
           {profile.about}
         </p>
-        <a
-          href={profile.resume}
-          download
-          className="mt-5 inline-flex items-center gap-2 font-medium hover:underline"
-        >
-          Download CV <Download size={17} aria-hidden />
-        </a>
       </div>
       <ol aria-label="Request flow" className="flex justify-between">
         {requestPath.map(({ label, icon: Icon }) => (

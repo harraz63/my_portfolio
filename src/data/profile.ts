@@ -5,7 +5,7 @@ export const profile = {
   role: "Software Engineer",
   specialty: "Backend Developer",
   intro:
-    "I focus on backend development, building the APIs and services behind web applications.",
+    "I build backend systems that verify payments, track orders in real time, and prevent double bookings.",
   about:
     "I work on the parts of an application where timing matters. What happens if two guests try to book the same property, or a payment provider sends the same notification twice? At Penta-K, I use TypeScript, PostgreSQL, and Redis to handle cases like these.",
   github: "harraz63",

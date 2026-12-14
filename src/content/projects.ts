@@ -1,5 +1,29 @@
+import {
+  BookOpen,
+  CarFront,
+  CirclePlay,
+  CloudUpload,
+  CreditCard,
+  Database,
+  Film,
+  GraduationCap,
+  House,
+  ListVideo,
+  QrCode,
+  Server,
+  type LucideIcon,
+} from "lucide-react";
+
 type Project = {
   slug: string;
+  icon: LucideIcon;
+  iconStyle: { backgroundColor: string; color: string };
+  highlight: string;
+  flow: {
+    title: string;
+    description: string;
+    steps: { icon: LucideIcon; name: string; detail: string }[];
+  };
   title: string;
   context: string;
   summary: string;
@@ -11,6 +35,21 @@ type Project = {
 export const projects: Project[] = [
   {
     slug: "mabeet",
+    icon: House,
+    iconStyle: { backgroundColor: "#fff0e8", color: "#c6460e" },
+    highlight:
+      "I built a bilingual booking site and helped prevent double bookings when two guests request the same property.",
+    flow: {
+      title: "Booking a property",
+      description:
+        "Concurrent requests need a consistent view of the available inventory.",
+      steps: [
+        { icon: House, name: "Property", detail: "Guest selects dates" },
+        { icon: Server, name: "Booking API", detail: "Checks availability" },
+        { icon: Database, name: "PostgreSQL", detail: "Locks inventory rows" },
+        { icon: BookOpen, name: "Reservation", detail: "Records the booking" },
+      ],
+    },
     title: "Mabeet",
     context: "Penta-K · Property booking",
     summary:
@@ -40,6 +79,21 @@ export const projects: Project[] = [
   },
   {
     slug: "qr-qar",
+    icon: QrCode,
+    iconStyle: { backgroundColor: "#ebf0fe", color: "#3553a5" },
+    highlight:
+      "I used PostgreSQL row locks to keep simultaneous orders from claiming the same QR sticker.",
+    flow: {
+      title: "Sticker allocation",
+      description:
+        "A second order skips locked rows and reserves another available sticker.",
+      steps: [
+        { icon: QrCode, name: "Sticker order", detail: "Requests inventory" },
+        { icon: Server, name: "NestJS", detail: "Starts allocation" },
+        { icon: Database, name: "PostgreSQL", detail: "Skips locked rows" },
+        { icon: BookOpen, name: "Reservation", detail: "Assigns a sticker" },
+      ],
+    },
     title: "QR QAR",
     context: "Penta-K · Vehicle QR platform",
     summary:
@@ -62,6 +116,21 @@ export const projects: Project[] = [
   },
   {
     slug: "call99",
+    icon: CarFront,
+    iconStyle: { backgroundColor: "#e1f5ef", color: "#19715d" },
+    highlight:
+      "I built payment verification, refunds, and live tracking for an automotive marketplace.",
+    flow: {
+      title: "Payment verification",
+      description:
+        "The service checks the callback signature before accepting the payment update.",
+      steps: [
+        { icon: CarFront, name: "Checkout", detail: "Customer pays" },
+        { icon: CreditCard, name: "Paymob", detail: "Sends a callback" },
+        { icon: Server, name: "NestJS", detail: "Verifies the HMAC" },
+        { icon: Database, name: "Payment record", detail: "Updates status" },
+      ],
+    },
     title: "Call99",
     links: [
       {
@@ -94,6 +163,22 @@ export const projects: Project[] = [
   },
   {
     slug: "kfs-edu",
+    icon: GraduationCap,
+    iconStyle: { backgroundColor: "#f1edfc", color: "#7042ad" },
+    highlight:
+      "I moved video processing to background workers so teachers can finish uploading without waiting for conversion.",
+    flow: {
+      title: "Lesson video processing",
+      description:
+        "Teachers can finish an upload while the video converts in the background.",
+      steps: [
+        { icon: CloudUpload, name: "Upload", detail: "Teacher sends a video" },
+        { icon: Server, name: "Express API", detail: "Creates a job" },
+        { icon: ListVideo, name: "BullMQ", detail: "Queues the job" },
+        { icon: Film, name: "FFmpeg", detail: "Converts the video" },
+        { icon: CirclePlay, name: "Playback", detail: "Student streams it" },
+      ],
+    },
     title: "Kafr El Sheikh Education Platform",
     context: "Penta-K · Online learning",
     links: [{ label: "Visit website", href: "https://kfs-edu.penta-k.com/" }],

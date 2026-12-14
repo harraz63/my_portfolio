@@ -4,7 +4,14 @@ import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { profile } from "@/data/profile";
 
+const siteUrl =
+  process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL
+    : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${profile.name || "Portfolio"} | ${profile.role}`,
     template: `%s | ${profile.name || profile.role}`,
@@ -14,7 +21,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch{}",
+          }}
+        />
+      </head>
       <body id="top" className="antialiased">
         <a
           href="#main"
