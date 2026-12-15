@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getProject, projectSlugs } from "@/content/projects";
 import { profile } from "@/data/profile";
 
-export const alt = "Backend case study by Ahmed Harraz";
+export const alt = `Backend case study by ${profile.name}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

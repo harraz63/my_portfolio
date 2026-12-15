@@ -1,7 +1,7 @@
 import type { Locale } from "@/i18n/config";
 
 export const profile = {
-  name: "Ahmed Harraz",
+  name: "Ahmed Haitham Harraz",
   github: "harraz63",
   linkedin: "https://www.linkedin.com/in/ahmed-harraz/",
   email: "aharraz63@gmail.com",
@@ -11,7 +11,7 @@ export const profile = {
 
 const profileText = {
   en: {
-    name: "Ahmed Harraz",
+    name: profile.name,
     location: "Cairo · Remote",
     availability: "Open to backend roles",
     role: "Software Engineer",
@@ -28,7 +28,7 @@ const profileText = {
     languages: "Arabic (native) and English (professional working proficiency)",
   },
   ar: {
-    name: "أحمد حرّاز",
+    name: "أحمد هيثم حراز",
     location: "القاهرة · عن بُعد",
     availability: "متاح للعمل في تطوير الخوادم",
     role: "مهندس برمجيات",

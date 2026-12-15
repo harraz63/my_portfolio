@@ -6,7 +6,7 @@ test("English home page renders the main sections", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Ahmed Harraz",
+    "Ahmed Haitham Harraz",
   );
   for (const id of ["about", "projects", "experience", "notes", "contact"]) {
     await expect(page.locator(`#${id}`)).toBeAttached();
@@ -17,7 +17,7 @@ test("English home page renders the main sections", async ({ page }) => {
 test("Arabic home page is right-to-left", async ({ page }) => {
   await page.goto("/ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("أحمد حرّاز");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("أحمد هيثم حراز");
 });
 
 test("language switch keeps the current page", async ({ page, isMobile }) => {
